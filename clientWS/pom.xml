@@ -22,59 +22,5 @@
             <type>pom</type>
         </dependency>
     </dependencies>
-    <build>
-        <plugins>
-
-            <!-- Generate Proxy Client from WSDL -->
-            <plugin>
-                <groupId>com.sun.xml.ws</groupId>
-                <artifactId>jaxws-maven-plugin</artifactId>
-                <version>4.0.5</version>
-
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>wsimport</goal>
-                        </goals>
-                    </execution>
-                </executions>
-
-                <configuration>
-                    <wsdlUrls>
-                        <wsdlUrl>http://localhost:2480/?wsdl</wsdlUrl>
-                    </wsdlUrls>
-
-                    <packageName>proxy.client</packageName>
-                    <keep>true</keep>
-                </configuration>
-            </plugin>
-
-            <!-- Add generated Proxy sources -->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <version>3.6.1</version>
-
-                <executions>
-                    <execution>
-                        <id>add-generated-sources</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>add-source</goal>
-                        </goals>
-
-                        <configuration>
-                            <sources>
-                                <source>
-                                    ${project.build.directory}/generated-sources/wsimport
-                                </source>
-                            </sources>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
-        </plugins>
-    </build>
 
 </project>
